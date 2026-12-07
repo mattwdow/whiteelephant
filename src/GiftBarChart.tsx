@@ -12,16 +12,16 @@ export const GiftBarChart: React.FC<GiftBarChartProps> = ({ snapshot, raveMode }
     return b.lastActionStep - a.lastActionStep;
   });
 
-  const bg = raveMode ? '#0d0d16' : '#ffffff';
-  const border = raveMode ? '#26263a' : '#e4dccb';
+  const bg = raveMode ? '#0b0b12' : '#fbf9f4';
+  const border = raveMode ? '#26263a' : '#ded6c6';
   const textPrimary = raveMode ? '#f5f5fa' : '#1b1b1f';
-  const textMuted = raveMode ? '#9b9bb5' : '#6b655c';
-  const trackBg = raveMode ? '#1a1a2c' : '#f2ece1';
+  const textMuted = raveMode ? '#8d8da8' : '#6b655c';
+  const trackBg = raveMode ? '#181828' : '#ebe4d5';
 
   return (
     <aside
       style={{
-        width: 380,
+        width: 400,
         boxSizing: 'border-box',
         height: '100%',
         background: bg,
@@ -33,75 +33,92 @@ export const GiftBarChart: React.FC<GiftBarChartProps> = ({ snapshot, raveMode }
         transition: 'background 0.25s ease, color 0.25s ease',
       }}
     >
+      {/* Japanese Modernist Asymmetrical Header */}
       <div
         style={{
-          padding: '16px 18px',
+          padding: '24px 24px 18px',
           borderBottom: `1px solid ${border}`,
           display: 'flex',
           justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: 12,
+          alignItems: 'flex-start',
+          gap: 16,
         }}
       >
-        <div>
-          <div style={{ fontSize: 15, fontWeight: 700, letterSpacing: '-0.01em' }}>
-            Gifts and Steal Leaderboard
-          </div>
-          <div style={{ fontSize: 12, color: textMuted, marginTop: 2 }}>
-            {giftList.length} of 41 gifts unwrapped
+        <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
+          {/* Bold Geometric Crest */}
+          <svg width="28" height="28" viewBox="0 0 28 28" style={{ flexShrink: 0, marginTop: 2 }}>
+            <rect
+              x="1"
+              y="1"
+              width="26"
+              height="26"
+              fill="none"
+              stroke={raveMode ? '#00f5d4' : '#1b1b1f'}
+              strokeWidth="2"
+            />
+            <circle cx="14" cy="14" r="6" fill={raveMode ? '#ff006e' : '#d9432f'} />
+          </svg>
+          <div>
+            <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.2 }}>
+              Gifts and Steals
+            </div>
+            <div style={{ fontSize: 12, color: textMuted, marginTop: 4, fontVariantNumeric: 'tabular-nums' }}>
+              {giftList.length} of 41 unwrapped
+            </div>
           </div>
         </div>
-        <div
-          style={{
-            fontSize: 12,
-            fontWeight: 700,
-            fontVariantNumeric: 'tabular-nums',
-            color: raveMode ? '#00f5d4' : '#9e2a2b',
-            flexShrink: 0,
-            whiteSpace: 'nowrap',
-          }}
-        >
-          Peak: {snapshot.maxSteals} steals
+
+        <div style={{ textAlign: 'right', flexShrink: 0 }}>
+          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.08em', color: textMuted }}>
+            PEAK
+          </div>
+          <div
+            style={{
+              fontSize: 20,
+              fontWeight: 800,
+              fontVariantNumeric: 'tabular-nums',
+              lineHeight: 1,
+              marginTop: 2,
+              color: raveMode ? '#00f5d4' : '#d9432f',
+            }}
+          >
+            {snapshot.maxSteals}
+          </div>
         </div>
       </div>
 
-      <div style={{ flex: 1, overflowY: 'auto', padding: '10px 16px' }}>
+      <div style={{ flex: 1, overflowY: 'auto', padding: '16px 24px' }}>
         {giftList.length === 0 ? (
-          <div style={{ color: textMuted, fontSize: 13, padding: '24px 0', textAlign: 'center' }}>
-            Press Play or Step Forward to begin the gift exchange.
+          <div style={{ color: textMuted, fontSize: 13, padding: '32px 0', textAlign: 'left' }}>
+            Press Play to begin the exchange.
           </div>
         ) : (
           giftList.map((g) => {
-            const pct = Math.max(4, (g.steals / Math.max(snapshot.maxSteals, 1)) * 100);
+            const pct = Math.max(3, (g.steals / Math.max(snapshot.maxSteals, 1)) * 100);
             const isActive = snapshot.currentEvent?.gift === g.name;
             const barColor =
               g.steals === 0
                 ? raveMode
                   ? '#2e4f4f'
-                  : '#1b4332'
+                  : '#25476a'
                 : g.steals >= 5
                 ? raveMode
                   ? '#ff006e'
-                  : '#9e2a2b'
+                  : '#d9432f'
                 : raveMode
                 ? '#00f5d4'
-                : '#d4af37';
+                : '#1b1b1f';
 
             return (
               <div
                 key={g.name}
                 style={{
-                  padding: '8px 10px',
-                  marginBottom: 6,
-                  borderRadius: 8,
-                  background: isActive
-                    ? raveMode
-                      ? 'rgba(0, 245, 212, 0.12)'
-                      : 'rgba(212, 175, 55, 0.16)'
-                    : 'transparent',
-                  border: isActive
-                    ? `1px solid ${raveMode ? '#00f5d4' : '#d4af37'}`
-                    : '1px solid transparent',
+                  padding: '10px 0',
+                  borderBottom: `1px solid ${raveMode ? '#161624' : '#efe9dc'}`,
+                  borderLeft: isActive
+                    ? `3px solid ${raveMode ? '#00f5d4' : '#d9432f'}`
+                    : '3px solid transparent',
+                  paddingLeft: isActive ? 10 : 0,
                   transition: 'all 0.2s ease',
                 }}
               >
@@ -112,7 +129,7 @@ export const GiftBarChart: React.FC<GiftBarChartProps> = ({ snapshot, raveMode }
                     alignItems: 'baseline',
                     fontSize: 13,
                     fontWeight: isActive ? 700 : 500,
-                    marginBottom: 5,
+                    marginBottom: 6,
                   }}
                 >
                   <span
@@ -120,29 +137,28 @@ export const GiftBarChart: React.FC<GiftBarChartProps> = ({ snapshot, raveMode }
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
                       whiteSpace: 'nowrap',
-                      paddingRight: 8,
+                      paddingRight: 12,
                     }}
                   >
                     {g.name}
                   </span>
                   <span
                     style={{
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: 700,
-                      color: textMuted,
+                      color: isActive ? (raveMode ? '#00f5d4' : '#d9432f') : textMuted,
                       flexShrink: 0,
                       fontVariantNumeric: 'tabular-nums',
                     }}
                   >
-                    #{g.holder} · {g.steals} {g.steals === 1 ? 'steal' : 'steals'}
+                    #{g.holder} · {g.steals}
                   </span>
                 </div>
 
                 <div
                   style={{
-                    height: 6,
+                    height: 3,
                     width: '100%',
-                    borderRadius: 999,
                     background: trackBg,
                     overflow: 'hidden',
                   }}
@@ -152,7 +168,6 @@ export const GiftBarChart: React.FC<GiftBarChartProps> = ({ snapshot, raveMode }
                       height: '100%',
                       width: `${g.steals === 0 ? 0 : pct}%`,
                       background: barColor,
-                      borderRadius: 999,
                       transition: 'width 0.3s ease, background 0.3s ease',
                     }}
                   />

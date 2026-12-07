@@ -97,7 +97,7 @@ export const App: React.FC = () => {
               animation: `festivePulse ${raveMode ? '0.35s' : playing ? '0.5s' : '1.4s'} ease-in-out infinite`,
             }}
           >
-            <div style={{ fontSize: 24, fontWeight: 800, letterSpacing: '0.02em', lineHeight: 1.1 }}>
+            <div style={{ fontSize: 48, fontWeight: 800, letterSpacing: '0.02em', lineHeight: 1.05 }}>
               {'White Elephant'.split('').map((ch, idx) => {
                 const colors = ['#1b8a3b', '#d62828', '#ffffff'];
                 const shadows = ['2px 2px 0 #d62828', '2px 2px 0 #ffffff', '2px 2px 0 #1b8a3b'];
@@ -132,19 +132,39 @@ export const App: React.FC = () => {
               pointerEvents: 'auto',
               display: 'flex',
               alignItems: 'center',
-              gap: 6,
-              padding: '10px 14px',
-              borderRadius: 4,
-              border: `1px solid ${raveMode ? '#00f5d4' : '#d4af37'}`,
-              background: raveMode ? '#141428' : '#1b1b1f',
-              color: raveMode ? '#00f5d4' : '#d4af37',
-              fontWeight: 700,
-              fontSize: 13,
+              gap: 10,
+              padding: '10px 16px',
+              borderRadius: 2,
+              border: `2px solid ${raveMode ? '#00f5d4' : '#1b1b1f'}`,
+              background: raveMode ? '#0b0b12' : '#fbf9f4',
+              color: raveMode ? '#00f5d4' : '#1b1b1f',
+              fontWeight: 800,
+              fontSize: 12,
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
               cursor: 'pointer',
-              boxShadow: raveMode ? '0 0 18px rgba(0,245,212,0.35)' : 'none',
+              boxShadow: raveMode ? '0 0 20px rgba(0,245,212,0.35)' : 'none',
             }}
           >
-            {raveMode ? 'Rave Mode: ON' : 'Rave Mode'}
+            <svg width="16" height="16" viewBox="0 0 16 16" style={{ flexShrink: 0 }}>
+              <circle
+                cx="8"
+                cy="8"
+                r="6.5"
+                fill="none"
+                stroke={raveMode ? '#00f5d4' : '#1b1b1f'}
+                strokeWidth="2"
+              />
+              <rect
+                x="5"
+                y="5"
+                width="6"
+                height="6"
+                transform="rotate(45 8 8)"
+                fill={raveMode ? '#ff006e' : '#d9432f'}
+              />
+            </svg>
+            {raveMode ? 'Rave: On' : 'Rave Mode'}
           </button>
         </div>
 
